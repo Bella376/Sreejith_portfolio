@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sreejith V.S — Co-founder & CEO, Gravity Innovative Solutions</title>
+
+    <!-- Primary SEO Meta Tags -->
+    <meta name="title" content="Sreejith V.S — Co-founder & CEO, Gravity Innovative Solutions" />
+    <meta name="description" content="Official dossier and architectural portfolio of Sreejith V.S, Co-founder & CEO of Gravity Innovative Solutions. Engineering high-throughput distributed systems and mission-critical cloud platforms from Thrissur (India) to Newcastle (UK)." />
+    <meta name="keywords" content="Sreejith V.S, Gravity Innovative Solutions, CEO, Enterprise Architecture, Cloud Infrastructure, Distributed Systems, Thrissur, Newcastle, AI Systems" />
+    <meta name="author" content="Sreejith V.S" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://gravityinnovativesolutions.in/" />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://gravityinnovativesolutions.in/" />
+    <meta property="og:title" content="Sreejith V.S — Co-founder & CEO, Gravity Innovative Solutions" />
+    <meta property="og:description" content="Architecting resilient digital systems and high-throughput enterprise platforms from India to the UK." />
+    <meta property="og:image" content="/src/assets/portrait.webp" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://gravityinnovativesolutions.in/" />
+    <meta name="twitter:title" content="Sreejith V.S — Co-founder & CEO, Gravity Innovative Solutions" />
+    <meta name="twitter:description" content="Architecting resilient digital systems and high-throughput enterprise platforms from India to the UK." />
+    <meta name="twitter:image" content="/src/assets/portrait.webp" />
+
+    <!-- JSON-LD Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Sreejith V.S",
+      "jobTitle": "Co-founder & Chief Executive Officer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Gravity Innovative Solutions",
+        "url": "https://gravityinnovativesolutions.in"
+      },
+      "url": "https://gravityinnovativesolutions.in",
+      "sameAs": [
+        "https://www.linkedin.com/in/sreejith-vs-gravity",
+        "https://github.com/gravityinnovative",
+        "https://x.com/sreejith_gis"
+      ],
+      "knowsAbout": [
+        "Enterprise Architecture",
+        "Distributed Systems",
+        "Cloud Native Infrastructure",
+        "High-Availability Computing",
+        "Applied Artificial Intelligence"
+      ]
+    }
+    </script>
+
+    <!-- Google Fonts Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <style>
+      html, body {
+        background-color: #0a0a0a;
+        color: #f4f3ef;
+        margin: 0;
+        padding: 0;
+      }
+      #preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background-color: #0a0a0a;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.6s;
+      }
+      .is-loaded #preloader {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .preloader-spinner {
+        width: 44px;
+        height: 44px;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        border-top-color: #d4a373;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      .preloader-text {
+        margin-top: 16px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="preloader" aria-hidden="true">
+      <div class="preloader-spinner"></div>
+      <div class="preloader-text">Loading Executive Dossier</div>
+    </div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+    <script>
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          document.documentElement.classList.add('is-loaded');
+          window.dispatchEvent(new CustomEvent('app:loaded'));
+        }, 120);
+      });
+    </script>
+  </body>
+</html>
