@@ -164,7 +164,7 @@ export function setAboutLensPointer(clientX, clientY, active) {
 
   tx = clientX
   ty = clientY
-  tr = active ? (window.innerWidth < 900 ? 95 : 125) : 0 // Target radius for Section 02 statement lens
+  tr = active ? (window.innerWidth < 900 ? 130 : 195) : 0 // Target radius for Section 02 statement lens
 
   if (sx === -999) {
     sx = tx
@@ -223,7 +223,7 @@ export function setExperienceLensPointer(clientX, clientY, active, stageRect) {
 
   tx = clientX
   ty = clientY
-  tr = active ? 152 : 0 // 152px target radius for Experience statement lens
+  tr = active ? (window.innerWidth < 900 ? 135 : 210) : 0 // Target radius for Experience statement lens
 
   if (sx === -999) {
     sx = tx

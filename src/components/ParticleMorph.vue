@@ -5,6 +5,7 @@ import portraitWebp from '../assets/portrait.webp'
 import gravityLogoMask from '../assets/gravity_logo_mask.png'
 import whatIDoBrowserImg from '../assets/what_i_do_browser.png'
 import { lens, sealState, whatIDoState, heroReveal } from '../composables/useLens'
+import { preloaderState } from '../composables/usePreloader'
 import { scrollState } from '../composables/useLenis'
 
 const canvasRef = ref(null)
@@ -424,323 +425,459 @@ function sampleAllWhatIDoShapes(imgBrowser, count) {
     ctx.lineJoin = 'round'
   }
 
-  // 0: IT Strategy — Roadmap & Strategic Architecture Canvas
+  // 0: web — Browser wireframe with hero banner and modular grid cards
   resetCanvas()
   ctx.strokeStyle = DARK
   ctx.lineWidth = 6
-  drawRoundedRect(ctx, 40, 40, 650, 430, 18)
+  drawRoundedRect(ctx, 56, 48, 618, 414, 18)
   ctx.stroke()
-  // Header bar & dots
   ctx.beginPath()
-  ctx.moveTo(40, 96)
-  ctx.lineTo(690, 96)
+  ctx.moveTo(56, 102)
+  ctx.lineTo(674, 102)
   ctx.stroke()
   for (let d = 0; d < 3; d++) {
     ctx.fillStyle = DARK
     ctx.beginPath()
-    ctx.arc(72 + d * 22, 68, 5, 0, Math.PI * 2)
+    ctx.arc(92 + d * 24, 75, 5.5, 0, Math.PI * 2)
     ctx.fill()
   }
-  // 3 Strategic Phase Columns
-  for (let col = 0; col < 3; col++) {
-    const cx = 66 + col * 206
-    ctx.strokeStyle = DARK
-    ctx.lineWidth = 4
-    drawRoundedRect(ctx, cx, 124, 186, 320, 12)
-    ctx.stroke()
-    // Header line in column
-    ctx.fillStyle = DARK
-    ctx.fillRect(cx + 20, 148, 86, 10)
-    ctx.fillRect(cx + 20, 168, 54, 6)
-  }
-  // Highlighted #5e5ce6 Roadmap Gantt Bars + Milestone Nodes
-  ctx.fillStyle = ACCENT
-  drawRoundedRect(ctx, 88, 206, 220, 34, 8)
-  ctx.fill()
-  drawRoundedRect(ctx, 240, 268, 250, 34, 8)
-  ctx.fill()
-  drawRoundedRect(ctx, 410, 330, 240, 34, 8)
-  ctx.fill()
-  // Milestone connecting line
   ctx.strokeStyle = ACCENT
-  ctx.lineWidth = 5
-  ctx.beginPath()
-  ctx.moveTo(198, 240)
-  ctx.lineTo(365, 268)
-  ctx.lineTo(530, 330)
+  ctx.lineWidth = 6
+  drawRoundedRect(ctx, 90, 128, 550, 134, 12)
   ctx.stroke()
+  ctx.fillStyle = ACCENT
+  ctx.fillRect(124, 162, 260, 20)
+  ctx.fillRect(124, 198, 170, 14)
+  for (let c = 0; c < 3; c++) {
+    ctx.strokeStyle = DARK
+    ctx.lineWidth = 5
+    drawRoundedRect(ctx, 90 + c * 190, 286, 170, 142, 12)
+    ctx.stroke()
+    ctx.fillStyle = c === 1 ? ACCENT : DARK
+    ctx.fillRect(114 + c * 190, 316, 122, 16)
+    ctx.fillStyle = DARK
+    ctx.fillRect(114 + c * 190, 350, 92, 12)
+  }
   const shape0 = sampleBlueprintCanvas(ctx, w, h, count)
 
-  // 1: Agile & Scrum — Kanban Sprint Board + Circular Iteration Loop
+  // 1: server — Stacked rack-server blades with uptime status nodes and failover links
   resetCanvas()
-  ctx.strokeStyle = DARK
-  ctx.lineWidth = 6
-  drawRoundedRect(ctx, 40, 40, 650, 430, 18)
+  ctx.strokeStyle = ACCENT
+  ctx.lineWidth = 5.5
+  ctx.beginPath()
+  ctx.moveTo(148, 124)
+  ctx.lineTo(148, 386)
+  ctx.moveTo(582, 124)
+  ctx.lineTo(582, 386)
   ctx.stroke()
-  // 3 Kanban Columns
-  for (let col = 0; col < 3; col++) {
-    const kx = 66 + col * 204
+  for (let b = 0; b < 3; b++) {
+    const by = 76 + b * 130
+    ctx.fillStyle = BG
+    drawRoundedRect(ctx, 180, by, 370, 96, 14)
+    ctx.fill()
     ctx.strokeStyle = DARK
-    ctx.lineWidth = 4
-    drawRoundedRect(ctx, kx, 72, 184, 370, 12)
+    ctx.lineWidth = 6.5
     ctx.stroke()
     ctx.fillStyle = DARK
-    ctx.fillRect(kx + 18, 96, 92, 10)
+    drawRoundedRect(ctx, 212, by + 28, 186, 18, 6)
+    ctx.fill()
+    drawRoundedRect(ctx, 212, by + 56, 124, 12, 5)
+    ctx.fill()
+    for (let led = 0; led < 3; led++) {
+      ctx.fillStyle = led === 0 ? ACCENT : DARK
+      ctx.beginPath()
+      ctx.arc(452 + led * 32, by + 48, 9, 0, Math.PI * 2)
+      ctx.fill()
+    }
   }
-  // Backlog cards (Dark)
-  ctx.strokeStyle = DARK
-  ctx.lineWidth = 4
-  drawRoundedRect(ctx, 84, 132, 148, 66, 10)
-  ctx.stroke()
-  drawRoundedRect(ctx, 84, 214, 148, 66, 10)
-  ctx.stroke()
-  drawRoundedRect(ctx, 84, 296, 148, 66, 10)
-  ctx.stroke()
-  // Active Sprint Cards (#5e5ce6)
-  ctx.fillStyle = ACCENT
-  drawRoundedRect(ctx, 288, 132, 148, 72, 10)
-  ctx.fill()
-  drawRoundedRect(ctx, 288, 222, 148, 72, 10)
-  ctx.fill()
-  // Done Column cards + Scrum Sprint Cycle Ring
-  ctx.strokeStyle = DARK
-  ctx.lineWidth = 4
-  drawRoundedRect(ctx, 492, 132, 148, 62, 10)
-  ctx.stroke()
-  // Circular Sprint Loop Icon at bottom-right of Done column
-  ctx.strokeStyle = ACCENT
-  ctx.lineWidth = 7
-  ctx.beginPath()
-  ctx.arc(566, 326, 52, 0.3, Math.PI * 1.75)
-  ctx.stroke()
-  // Arrowhead on sprint loop
-  ctx.fillStyle = ACCENT
-  ctx.beginPath()
-  ctx.moveTo(612, 292)
-  ctx.lineTo(594, 274)
-  ctx.lineTo(622, 266)
-  ctx.closePath()
-  ctx.fill()
-  const shape1 = sampleBlueprintCanvas(ctx, w, h, count)
-
-  // 2: Web & Mobile — Desktop Browser + Overlapping Mobile Phone Frame
-  resetCanvas()
-  // Desktop Browser on left
-  ctx.strokeStyle = DARK
-  ctx.lineWidth = 6
-  drawRoundedRect(ctx, 36, 48, 510, 366, 16)
-  ctx.stroke()
-  ctx.beginPath()
-  ctx.moveTo(36, 98)
-  ctx.lineTo(546, 98)
-  ctx.stroke()
-  for (let d = 0; d < 3; d++) {
-    ctx.fillStyle = DARK
+  for (const [fx, fy] of [[148, 124], [148, 254], [148, 386], [582, 124], [582, 254], [582, 386]]) {
+    ctx.fillStyle = ACCENT
     ctx.beginPath()
-    ctx.arc(64 + d * 20, 73, 4.5, 0, Math.PI * 2)
+    ctx.arc(fx, fy, 11, 0, Math.PI * 2)
     ctx.fill()
   }
-  // Browser Hero Banner (#5e5ce6)
-  ctx.strokeStyle = ACCENT
-  ctx.lineWidth = 6
-  drawRoundedRect(ctx, 60, 120, 462, 118, 10)
-  ctx.stroke()
-  ctx.fillStyle = ACCENT
-  ctx.fillRect(84, 148, 210, 18)
-  ctx.fillRect(84, 178, 140, 14)
-  // Browser bottom cards
-  ctx.strokeStyle = DARK
-  ctx.lineWidth = 4.5
-  drawRoundedRect(ctx, 60, 258, 140, 130, 8)
-  ctx.stroke()
-  drawRoundedRect(ctx, 214, 258, 140, 130, 8)
-  ctx.stroke()
-  // Overlapping Mobile Device Frame on right
-  ctx.fillStyle = BG
-  drawRoundedRect(ctx, 480, 118, 212, 350, 26)
-  ctx.fill()
-  ctx.strokeStyle = DARK
-  ctx.lineWidth = 6.5
-  drawRoundedRect(ctx, 480, 118, 212, 350, 26)
-  ctx.stroke()
-  // Phone notch & home bar
-  ctx.fillStyle = DARK
-  drawRoundedRect(ctx, 554, 136, 64, 8, 4)
-  ctx.fill()
-  drawRoundedRect(ctx, 550, 444, 72, 6, 3)
-  ctx.fill()
-  // Mobile App Screen Accent Card
-  ctx.fillStyle = ACCENT
-  drawRoundedRect(ctx, 504, 168, 164, 96, 12)
-  ctx.fill()
-  ctx.strokeStyle = DARK
-  ctx.lineWidth = 4
-  drawRoundedRect(ctx, 504, 282, 164, 62, 10)
-  ctx.stroke()
-  drawRoundedRect(ctx, 504, 358, 164, 62, 10)
-  ctx.stroke()
-  const shape2 = sampleBlueprintCanvas(ctx, w, h, count)
+  const shape1 = sampleBlueprintCanvas(ctx, w, h, count)
 
-  // 3: Automation — Connected Workflow Pipeline & Node Graph
+  // 2: erp — Central ERP hub connected symmetrically to Finance, Inventory, Manufacturing, and Operations
   resetCanvas()
-  ctx.strokeStyle = DARK
-  ctx.lineWidth = 5
-  drawRoundedRect(ctx, 38, 42, 654, 426, 18)
-  ctx.stroke()
-  // Flow pipes (#5e5ce6)
   ctx.strokeStyle = ACCENT
   ctx.lineWidth = 6
   ctx.beginPath()
-  ctx.moveTo(190, 255)
-  ctx.lineTo(295, 255)
-  ctx.moveTo(395, 255)
-  ctx.lineTo(445, 165)
-  ctx.lineTo(500, 165)
-  ctx.moveTo(395, 255)
-  ctx.lineTo(445, 345)
-  ctx.lineTo(500, 345)
+  ctx.moveTo(365, 255)
+  ctx.lineTo(156, 126)
+  ctx.moveTo(365, 255)
+  ctx.lineTo(574, 126)
+  ctx.moveTo(365, 255)
+  ctx.lineTo(156, 384)
+  ctx.moveTo(365, 255)
+  ctx.lineTo(574, 384)
   ctx.stroke()
-  // Trigger Node (Left)
-  ctx.fillStyle = BG
-  drawRoundedRect(ctx, 74, 200, 124, 110, 14)
-  ctx.fill()
-  ctx.strokeStyle = DARK
-  ctx.lineWidth = 6
-  drawRoundedRect(ctx, 74, 200, 124, 110, 14)
-  ctx.stroke()
-  ctx.fillStyle = ACCENT
-  ctx.beginPath()
-  ctx.arc(136, 240, 16, 0, Math.PI * 2)
-  ctx.fill()
-  ctx.fillStyle = DARK
-  ctx.fillRect(98, 274, 76, 8)
-  // Decision Diamond (Center)
-  ctx.fillStyle = BG
-  ctx.beginPath()
-  ctx.moveTo(345, 192)
-  ctx.lineTo(410, 255)
-  ctx.lineTo(345, 318)
-  ctx.lineTo(280, 255)
-  ctx.closePath()
-  ctx.fill()
-  ctx.strokeStyle = ACCENT
-  ctx.lineWidth = 6
-  ctx.stroke()
-  // Worker Nodes (Right Top & Bottom)
-  ctx.strokeStyle = DARK
-  ctx.lineWidth = 6
-  drawRoundedRect(ctx, 500, 112, 152, 106, 14)
-  ctx.stroke()
-  drawRoundedRect(ctx, 500, 292, 152, 106, 14)
-  ctx.stroke()
-  ctx.fillStyle = ACCENT
-  ctx.fillRect(524, 142, 104, 14)
-  ctx.fillRect(524, 322, 104, 14)
-  ctx.fillStyle = DARK
-  ctx.fillRect(524, 170, 72, 8)
-  ctx.fillRect(524, 350, 72, 8)
-  const shape3 = sampleBlueprintCanvas(ctx, w, h, count)
-
-  // 4: Cloud & SaaS — Cloud Canopy + Load-Balanced Cluster Nodes
-  resetCanvas()
-  // Mesh lines (#5e5ce6)
-  ctx.strokeStyle = ACCENT
-  ctx.lineWidth = 5
-  ctx.beginPath()
-  ctx.moveTo(365, 224)
-  ctx.lineTo(150, 316)
-  ctx.moveTo(365, 224)
-  ctx.lineTo(365, 316)
-  ctx.moveTo(365, 224)
-  ctx.lineTo(580, 316)
-  ctx.stroke()
-  // Cloud Silhouette at top
-  ctx.fillStyle = BG
-  ctx.strokeStyle = DARK
-  ctx.lineWidth = 7
-  ctx.beginPath()
-  ctx.arc(260, 165, 58, Math.PI * 0.75, Math.PI * 1.95)
-  ctx.arc(365, 132, 74, Math.PI * 1.05, Math.PI * 1.95)
-  ctx.arc(470, 165, 58, Math.PI * 1.15, Math.PI * 0.25)
-  ctx.lineTo(220, 222)
-  ctx.closePath()
-  ctx.fill()
-  ctx.stroke()
-  // Center Security / SaaS Hub Ring (#5e5ce6)
-  ctx.fillStyle = ACCENT
-  ctx.beginPath()
-  ctx.arc(365, 168, 24, 0, Math.PI * 2)
-  ctx.fill()
-  // 3 Server / Database Rack Nodes at bottom
-  for (let s = 0; s < 3; s++) {
-    const sx = 74 + s * 215
+  for (const [mx, my] of [[66, 62], [484, 62], [66, 326], [484, 326]]) {
     ctx.fillStyle = BG
-    drawRoundedRect(ctx, sx, 316, 152, 136, 14)
+    drawRoundedRect(ctx, mx, my, 180, 122, 16)
     ctx.fill()
     ctx.strokeStyle = DARK
     ctx.lineWidth = 6
-    drawRoundedRect(ctx, sx, 316, 152, 136, 14)
     ctx.stroke()
-    // Rack slots
-    ctx.fillStyle = s === 1 ? ACCENT : DARK
-    ctx.fillRect(sx + 20, 344, 112, 14)
+    ctx.fillStyle = ACCENT
+    ctx.fillRect(mx + 24, my + 30, 132, 14)
     ctx.fillStyle = DARK
-    ctx.fillRect(sx + 20, 376, 112, 12)
-    ctx.fillRect(sx + 20, 404, 82, 12)
+    ctx.fillRect(mx + 24, my + 60, 96, 10)
+    ctx.fillRect(mx + 24, my + 82, 72, 10)
+  }
+  ctx.fillStyle = BG
+  ctx.beginPath()
+  ctx.arc(365, 255, 76, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.strokeStyle = DARK
+  ctx.lineWidth = 7
+  ctx.stroke()
+  ctx.fillStyle = ACCENT
+  ctx.beginPath()
+  ctx.arc(365, 255, 38, 0, Math.PI * 2)
+  ctx.fill()
+  const shape2 = sampleBlueprintCanvas(ctx, w, h, count)
+
+  // 3: crm — Lead-funnel pipeline flowing into automated WhatsApp/customer touchpoint nodes
+  resetCanvas()
+  // Funnel stages on left
+  const funnelWidths = [240, 184, 128]
+  for (let f = 0; f < 3; f++) {
+    const fw = funnelWidths[f]
+    const fx = 66 + (240 - fw) * 0.5
+    const fy = 92 + f * 124
+    ctx.fillStyle = BG
+    drawRoundedRect(ctx, fx, fy, fw, 82, 14)
+    ctx.fill()
+    ctx.strokeStyle = DARK
+    ctx.lineWidth = 6
+    ctx.stroke()
+    ctx.fillStyle = f === 1 ? ACCENT : DARK
+    drawRoundedRect(ctx, fx + 22, fy + 30, fw - 44, 20, 6)
+    ctx.fill()
+  }
+  // Flow connectors to right touchpoint nodes
+  ctx.strokeStyle = ACCENT
+  ctx.lineWidth = 5.5
+  ctx.beginPath()
+  ctx.moveTo(306, 133)
+  ctx.lineTo(448, 133)
+  ctx.moveTo(278, 257)
+  ctx.lineTo(448, 257)
+  ctx.moveTo(250, 381)
+  ctx.lineTo(448, 381)
+  ctx.stroke()
+  for (const ty of [88, 212, 336]) {
+    ctx.fillStyle = BG
+    drawRoundedRect(ctx, 448, ty, 212, 88, 16)
+    ctx.fill()
+    ctx.strokeStyle = DARK
+    ctx.lineWidth = 6
+    ctx.stroke()
+    ctx.fillStyle = ACCENT
+    ctx.beginPath()
+    ctx.arc(492, ty + 44, 16, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = DARK
+    ctx.fillRect(524, ty + 28, 110, 12)
+    ctx.fillRect(524, ty + 50, 78, 10)
+  }
+  const shape3 = sampleBlueprintCanvas(ctx, w, h, count)
+
+  // 4: cloud — Multi-zone cloud mesh linking primary cloud, hybrid nodes, and productivity clusters
+  resetCanvas()
+  ctx.fillStyle = BG
+  ctx.strokeStyle = DARK
+  ctx.lineWidth = 7
+  ctx.beginPath()
+  ctx.arc(286, 146, 56, Math.PI * 0.55, Math.PI * 1.45)
+  ctx.arc(362, 114, 68, Math.PI * 1.05, Math.PI * 1.92)
+  ctx.arc(444, 148, 52, Math.PI * 1.55, Math.PI * 0.48)
+  ctx.lineTo(286, 202)
+  ctx.closePath()
+  ctx.fill()
+  ctx.stroke()
+  ctx.fillStyle = ACCENT
+  drawRoundedRect(ctx, 306, 134, 118, 22, 8)
+  ctx.fill()
+  ctx.strokeStyle = ACCENT
+  ctx.lineWidth = 5.5
+  ctx.beginPath()
+  ctx.moveTo(365, 202)
+  ctx.lineTo(365, 236)
+  ctx.moveTo(166, 236)
+  ctx.lineTo(564, 236)
+  ctx.moveTo(166, 236)
+  ctx.lineTo(166, 272)
+  ctx.moveTo(365, 236)
+  ctx.lineTo(365, 272)
+  ctx.moveTo(564, 236)
+  ctx.lineTo(564, 272)
+  ctx.stroke()
+  for (let s = 0; s < 3; s++) {
+    const sx = 96 + s * 199
+    ctx.fillStyle = BG
+    drawRoundedRect(ctx, sx, 272, 140, 178, 12)
+    ctx.fill()
+    ctx.strokeStyle = DARK
+    ctx.lineWidth = 6
+    ctx.stroke()
+    for (let u = 0; u < 3; u++) {
+      const uy = 294 + u * 48
+      ctx.fillStyle = DARK
+      drawRoundedRect(ctx, sx + 18, uy, 74, 24, 5)
+      ctx.fill()
+      ctx.fillStyle = ACCENT
+      ctx.beginPath()
+      ctx.arc(sx + 112, uy + 12, 7, 0, Math.PI * 2)
+      ctx.fill()
+    }
   }
   const shape4 = sampleBlueprintCanvas(ctx, w, h, count)
 
-  // 5: UX & Product — Design Artboard + Product Analytics Sparkline
+  // 5: security — Concentric zero-trust defense shield with protected endpoint nodes
   resetCanvas()
   ctx.strokeStyle = DARK
-  ctx.lineWidth = 6
-  drawRoundedRect(ctx, 42, 42, 646, 426, 18)
-  ctx.stroke()
-  // Left Sidebar Palette
+  ctx.lineWidth = 4.5
   ctx.beginPath()
-  ctx.moveTo(190, 42)
-  ctx.lineTo(190, 468)
+  ctx.arc(365, 255, 206, 0, Math.PI * 2)
   ctx.stroke()
-  ctx.fillStyle = DARK
-  for (let r = 0; r < 5; r++) {
-    ctx.fillRect(68, 84 + r * 44, 92, 12)
-  }
-  // Highlighted UI Component Card (#5e5ce6)
-  ctx.fillStyle = ACCENT
-  drawRoundedRect(ctx, 224, 78, 428, 148, 14)
-  ctx.fill()
-  // Analytics Chart Container at bottom right
-  ctx.strokeStyle = DARK
-  ctx.lineWidth = 5
-  drawRoundedRect(ctx, 224, 250, 428, 186, 14)
-  ctx.stroke()
-  // Growth Curve (#5e5ce6)
   ctx.strokeStyle = ACCENT
-  ctx.lineWidth = 6
+  ctx.lineWidth = 5
   ctx.beginPath()
-  ctx.moveTo(256, 398)
-  ctx.lineTo(340, 362)
-  ctx.lineTo(426, 374)
-  ctx.lineTo(524, 304)
-  ctx.lineTo(616, 282)
+  ctx.arc(365, 255, 162, 0, Math.PI * 2)
   ctx.stroke()
-  // Data points
-  const pts = [
-    [256, 398],
-    [340, 362],
-    [426, 374],
-    [524, 304],
-    [616, 282]
-  ]
-  for (const [px, py] of pts) {
-    ctx.fillStyle = DARK
+  ctx.fillStyle = BG
+  ctx.strokeStyle = DARK
+  ctx.lineWidth = 7
+  ctx.beginPath()
+  ctx.moveTo(365, 108)
+  ctx.lineTo(476, 152)
+  ctx.lineTo(476, 258)
+  ctx.quadraticCurveTo(476, 348, 365, 404)
+  ctx.quadraticCurveTo(254, 348, 254, 258)
+  ctx.lineTo(254, 152)
+  ctx.closePath()
+  ctx.fill()
+  ctx.stroke()
+  ctx.strokeStyle = ACCENT
+  ctx.lineWidth = 8
+  ctx.beginPath()
+  ctx.moveTo(324, 256)
+  ctx.lineTo(354, 286)
+  ctx.lineTo(414, 218)
+  ctx.stroke()
+  for (const [nx, ny] of [[365, 49], [571, 255], [365, 461], [159, 255]]) {
+    ctx.fillStyle = ACCENT
     ctx.beginPath()
-    ctx.arc(px, py, 6, 0, Math.PI * 2)
+    ctx.arc(nx, ny, 14, 0, Math.PI * 2)
     ctx.fill()
   }
   const shape5 = sampleBlueprintCanvas(ctx, w, h, count)
 
-  return [shape0, shape1, shape2, shape3, shape4, shape5]
+  // 6: dpdpa — Encrypted data vault with consent-gate checkpoints and governance boundaries
+  resetCanvas()
+  ctx.strokeStyle = DARK
+  ctx.lineWidth = 5
+  drawRoundedRect(ctx, 48, 48, 634, 414, 22)
+  ctx.stroke()
+  ctx.strokeStyle = ACCENT
+  ctx.lineWidth = 6
+  ctx.beginPath()
+  ctx.moveTo(126, 166)
+  ctx.lineTo(258, 255)
+  ctx.moveTo(126, 344)
+  ctx.lineTo(258, 255)
+  ctx.moveTo(472, 255)
+  ctx.lineTo(604, 166)
+  ctx.moveTo(472, 255)
+  ctx.lineTo(604, 344)
+  ctx.stroke()
+  for (const [cx, cy] of [[126, 166], [126, 344], [604, 166], [604, 344]]) {
+    ctx.fillStyle = BG
+    ctx.beginPath()
+    ctx.arc(cx, cy, 24, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = DARK
+    ctx.lineWidth = 5.5
+    ctx.stroke()
+    ctx.fillStyle = ACCENT
+    ctx.beginPath()
+    ctx.arc(cx, cy, 10, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  ctx.fillStyle = BG
+  ctx.strokeStyle = DARK
+  ctx.lineWidth = 7
+  drawRoundedRect(ctx, 258, 128, 214, 254, 24)
+  ctx.fill()
+  ctx.stroke()
+  ctx.strokeStyle = ACCENT
+  ctx.lineWidth = 8
+  ctx.beginPath()
+  ctx.arc(365, 222, 36, Math.PI, 0)
+  ctx.stroke()
+  ctx.fillStyle = ACCENT
+  drawRoundedRect(ctx, 315, 224, 100, 78, 12)
+  ctx.fill()
+  ctx.fillStyle = BG
+  ctx.beginPath()
+  ctx.arc(365, 263, 12, 0, Math.PI * 2)
+  ctx.fill()
+  const shape6 = sampleBlueprintCanvas(ctx, w, h, count)
+
+  // 7: ai — Neural decision graph connecting LLM assistant node to ERP/CRM analytics streams
+  resetCanvas()
+  const leftNodes = [120, 255, 390]
+  const rightNodes = [148, 362]
+  ctx.strokeStyle = ACCENT
+  ctx.lineWidth = 4.5
+  for (const ly of leftNodes) {
+    ctx.beginPath()
+    ctx.moveTo(132, ly)
+    ctx.lineTo(365, 255)
+    ctx.stroke()
+  }
+  for (const ry of rightNodes) {
+    ctx.beginPath()
+    ctx.moveTo(365, 255)
+    ctx.lineTo(598, ry)
+    ctx.stroke()
+  }
+  for (const ly of leftNodes) {
+    ctx.fillStyle = BG
+    ctx.beginPath()
+    ctx.arc(132, ly, 30, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = DARK
+    ctx.lineWidth = 6
+    ctx.stroke()
+    ctx.fillStyle = ACCENT
+    ctx.beginPath()
+    ctx.arc(132, ly, 12, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  for (const ry of rightNodes) {
+    ctx.fillStyle = BG
+    drawRoundedRect(ctx, 514, ry - 42, 152, 84, 14)
+    ctx.fill()
+    ctx.strokeStyle = DARK
+    ctx.lineWidth = 6
+    ctx.stroke()
+    ctx.fillStyle = ACCENT
+    ctx.fillRect(538, ry - 14, 104, 12)
+    ctx.fillStyle = DARK
+    ctx.fillRect(538, ry + 8, 72, 10)
+  }
+  ctx.fillStyle = BG
+  ctx.beginPath()
+  ctx.arc(365, 255, 72, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.strokeStyle = DARK
+  ctx.lineWidth = 7
+  ctx.stroke()
+  ctx.strokeStyle = ACCENT
+  ctx.lineWidth = 5
+  ctx.beginPath()
+  ctx.arc(365, 255, 44, 0, Math.PI * 2)
+  ctx.stroke()
+  ctx.fillStyle = ACCENT
+  ctx.beginPath()
+  ctx.arc(365, 255, 18, 0, Math.PI * 2)
+  ctx.fill()
+  const shape7 = sampleBlueprintCanvas(ctx, w, h, count)
+
+  // 8: software — Modular API gateway linking custom SaaS/Laravel core to external integrations
+  resetCanvas()
+  ctx.fillStyle = BG
+  drawRoundedRect(ctx, 224, 96, 282, 318, 18)
+  ctx.fill()
+  ctx.strokeStyle = DARK
+  ctx.lineWidth = 7
+  ctx.stroke()
+  ctx.fillStyle = ACCENT
+  drawRoundedRect(ctx, 258, 134, 214, 48, 10)
+  ctx.fill()
+  ctx.fillStyle = DARK
+  drawRoundedRect(ctx, 258, 210, 214, 62, 10)
+  ctx.fill()
+  drawRoundedRect(ctx, 258, 298, 214, 72, 10)
+  ctx.fill()
+  ctx.strokeStyle = ACCENT
+  ctx.lineWidth = 5.5
+  for (const py of [158, 255, 352]) {
+    ctx.beginPath()
+    ctx.moveTo(148, py)
+    ctx.lineTo(224, py)
+    ctx.moveTo(506, py)
+    ctx.lineTo(582, py)
+    ctx.stroke()
+    ctx.fillStyle = BG
+    drawRoundedRect(ctx, 62, py - 26, 86, 52, 10)
+    ctx.fill()
+    ctx.strokeStyle = DARK
+    ctx.lineWidth = 5
+    ctx.stroke()
+    ctx.fillStyle = BG
+    drawRoundedRect(ctx, 582, py - 26, 86, 52, 10)
+    ctx.fill()
+    ctx.stroke()
+    ctx.strokeStyle = ACCENT
+    ctx.lineWidth = 5.5
+  }
+  const shape8 = sampleBlueprintCanvas(ctx, w, h, count)
+
+  // 9: strategy — Phased executive roadmap trajectory with audit and milestone checkpoints
+  resetCanvas()
+  ctx.strokeStyle = DARK
+  ctx.lineWidth = 5
+  drawRoundedRect(ctx, 44, 44, 642, 422, 18)
+  ctx.stroke()
+  ctx.lineWidth = 2.5
+  ctx.strokeStyle = DARK
+  for (let gx = 152; gx < 650; gx += 108) {
+    ctx.beginPath()
+    ctx.moveTo(gx, 66)
+    ctx.lineTo(gx, 444)
+    ctx.stroke()
+  }
+  for (let gy = 148; gy < 430; gy += 106) {
+    ctx.beginPath()
+    ctx.moveTo(66, gy)
+    ctx.lineTo(664, gy)
+    ctx.stroke()
+  }
+  ctx.strokeStyle = ACCENT
+  ctx.lineWidth = 7
+  ctx.beginPath()
+  ctx.moveTo(116, 376)
+  ctx.lineTo(260, 294)
+  ctx.lineTo(428, 224)
+  ctx.lineTo(594, 126)
+  ctx.stroke()
+  ctx.fillStyle = ACCENT
+  ctx.beginPath()
+  ctx.moveTo(612, 115)
+  ctx.lineTo(572, 114)
+  ctx.lineTo(596, 152)
+  ctx.closePath()
+  ctx.fill()
+  for (const [sx, sy] of [[116, 376], [260, 294], [428, 224], [594, 126]]) {
+    ctx.fillStyle = BG
+    ctx.beginPath()
+    ctx.arc(sx, sy, 20, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = DARK
+    ctx.lineWidth = 6
+    ctx.stroke()
+    ctx.fillStyle = ACCENT
+    ctx.beginPath()
+    ctx.arc(sx, sy, 9, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  const shape9 = sampleBlueprintCanvas(ctx, w, h, count)
+
+  return [shape0, shape1, shape2, shape3, shape4, shape5, shape6, shape7, shape8, shape9]
 }
 
 function sampleAmbientDust(count) {
@@ -927,10 +1064,15 @@ async function initScene() {
   geo.setAttribute('aIndex', new THREE.BufferAttribute(aIndex, 1))
 
   const basePointSize = isMobile ? 0.095 : 0.11
+  const initVisH = 2 * Math.tan((45 * Math.PI) / 180 / 2) * 7.5
+  const initVisW = initVisH * camera.aspect
 
   shaderMat = new THREE.ShaderMaterial({
     uniforms: {
       uMix: { value: 0.0 },
+      uPreloadT: { value: preloaderState.coalesceT },
+      uVisW: { value: initVisW },
+      uVisH: { value: initVisH },
       uMorphName: { value: 0.0 },
       uMorphLogo: { value: 0.0 },
       uMorphWhatIDo: { value: 0.0 },
@@ -977,6 +1119,9 @@ async function initScene() {
       attribute float aIndex;
 
       uniform float uMix;
+      uniform float uPreloadT;
+      uniform float uVisW;
+      uniform float uVisH;
       uniform float uMorphName;
       uniform float uMorphLogo;
       uniform float uMorphWhatIDo;
@@ -1021,9 +1166,17 @@ async function initScene() {
       }
 
       void main() {
-        // 1. Entrance animation (Start mist -> Form 0 Hero portrait)
-        float entranceMix = smoothstep(aRandom * 0.3, 0.7 + aRandom * 0.3, uMix);
-        vec3 pos0 = mix(position, aTarget, entranceMix);
+        // 1. Preloader coalescence (Dispersed ambient field -> Form 0 Hero portrait)
+        vec2 pRnd = hash2(aIndex + 7.13);
+        float swirlAngle = uTime * 0.35 + aRandom * 6.2831853;
+        vec3 preloadOrigin = vec3(
+          (pRnd.x - 0.5) * uVisW * 1.15 + cos(swirlAngle) * 0.35,
+          (pRnd.y - 0.5) * uVisH * 1.15 + sin(swirlAngle) * 0.35,
+          (aRandom - 0.5) * 3.2
+        );
+        float pEase = smoothstep(aRandom * 0.32, 0.68 + aRandom * 0.32, uPreloadT);
+        pEase = 1.0 - pow(1.0 - pEase, 3.0);
+        vec3 pos0 = mix(preloadOrigin, aTarget, pEase);
 
         // 2. Form 1: News-ticker continuous marquee moving to the left
         vec3 pos1 = aNameTarget;
@@ -1226,10 +1379,10 @@ async function initScene() {
         gl_PointSize = currentSize;
 
         // Particle Alpha:
-        float heroAlpha = clamp(aBrightness * 1.15, 0.18, 0.98) * mix(0.3, 1.0, entranceMix);
+        float heroAlpha = clamp(aBrightness * 1.15, 0.18, 0.98) * mix(0.32, 1.0, pEase);
         float nameAlpha = 0.88;
         float logoAlpha = aLogoType > 0.5 ? 0.42 : 0.05;
-        float lensAlpha = 0.72;
+        float lensAlpha = 0.26;
         float browserAlpha = browserAccent > 0.5 ? 0.96 : 0.92;
 
         float expBaseAlpha = (aRandom < 0.18) ? 0.78 : 0.07;
@@ -1388,6 +1541,16 @@ async function initScene() {
 
     let uGlobalAlpha = Math.max(0.0, Math.min(1.0, 1.0 - historyFadeOut))
 
+    // Ensure zero particles float over #digest or #contact before footer enters view
+    const digestEl = document.getElementById('digest')
+    const contactEl = document.getElementById('contact')
+    if (
+      (digestEl && digestEl.getBoundingClientRect().top < vh * 0.92) ||
+      (contactEl && contactEl.getBoundingClientRect().top < vh * 0.92)
+    ) {
+      uGlobalAlpha = 0.0
+    }
+
     // Closing Footer Particle Name Stage detection
     const footerStageEl = document.getElementById('footer-name-stage') || document.querySelector('.footer-name-stage')
     let footerT = 0.0
@@ -1413,6 +1576,12 @@ async function initScene() {
     }
     const col = footerT > 0.001 ? 1.0 : 1.0 + (0.04 - 1.0) * bgT
 
+    shaderMat.uniforms.uPreloadT.value = preloaderState.coalesceT
+    if (camera) {
+      const curVisH = 2 * Math.tan((45 * Math.PI) / 180 / 2) * 7.5
+      shaderMat.uniforms.uVisH.value = curVisH
+      shaderMat.uniforms.uVisW.value = curVisH * camera.aspect
+    }
     shaderMat.uniforms.uMorphName.value = uMorphName
     shaderMat.uniforms.uMorphLogo.value = uMorphLogo
     shaderMat.uniforms.uMorphWhatIDo.value = uMorphWhatIDo
@@ -1459,7 +1628,7 @@ async function initScene() {
 
     // Hover lens state in Section 02 (About)
     const isAboutLens = lens.section === 'about' && lens.r > 0.5
-    const lensFactor = Math.min(1.0, lens.r / 115.0)
+    const lensFactor = Math.min(1.0, lens.r / 185.0)
     shaderMat.uniforms.uLensActive.value = isAboutLens ? lensFactor : 0.0
     if (isAboutLens) {
       shaderMat.uniforms.uLensWorld.value.set(lens.worldX, lens.worldY)
@@ -1468,7 +1637,7 @@ async function initScene() {
 
     // Hover lens state in Section 04 (Experience)
     const isExpLens = lens.section === 'experience' && lens.r > 0.5
-    const expLensFactor = Math.min(1.0, lens.r / 145.0)
+    const expLensFactor = Math.min(1.0, lens.r / 200.0)
     shaderMat.uniforms.uExpLensActive.value = isExpLens ? expLensFactor : 0.0
     if (isExpLens) {
       shaderMat.uniforms.uLensWorld.value.set(lens.worldX, lens.worldY)

@@ -2,6 +2,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import RotatingSeal from './RotatingSeal.vue'
 import DotMatrixNumber from './DotMatrixNumber.vue'
+import { CONTENT } from '../data/content'
 import { setAboutLensPointer, deactivateAboutLens, setSealPosition } from '../composables/useLens'
 
 const statementWrapRef = ref(null)
@@ -36,7 +37,7 @@ function onPointerEnter(e) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
   isHovering = true
-  targetR = window.innerWidth < 900 ? 95 : 125
+  targetR = window.innerWidth < 900 ? 130 : 195
 
   updateLocalCoordinates(e)
   localX.value = targetLocalX
@@ -57,7 +58,7 @@ function onTouchStart(e) {
   const touch = e.touches && e.touches[0]
   if (!touch) return
   isHovering = true
-  targetR = window.innerWidth < 900 ? 95 : 125
+  targetR = window.innerWidth < 900 ? 130 : 195
   updateLocalCoordinates(touch)
   localX.value = targetLocalX
   localY.value = targetLocalY
@@ -117,11 +118,11 @@ onUnmounted(() => {
     <!-- Top Metadata Row (Seamlessly inherits --page-fg) -->
     <div class="about-top-row" v-reveal="50">
       <div class="meta-left-group">
-        <span class="meta-index">(01)</span>
-        <h2 class="meta-title">ABOUT</h2>
+        <span class="meta-index">{{ CONTENT.about.index }}</span>
+        <h2 class="meta-title">{{ CONTENT.about.label }}</h2>
       </div>
       <div class="meta-right-group">
-        <span>Kerala, India · Serving India &amp; GCC</span>
+        <span>{{ CONTENT.about.locationNote }}</span>
       </div>
     </div>
 
@@ -140,15 +141,11 @@ onUnmounted(() => {
         @touchcancel="onPointerLeave"
       >
         <!-- Base Layer (Always in document flow) -->
-        <p class="statement-text statement-base" v-reveal="150">
-          Turning business challenges into <strong>scalable IT solutions: IT strategy roadmaps, Agile &amp; Scrum leadership, and process automation</strong> that unlock efficiency. I bridge the business-to-tech gap for founders across India, UAE, and Saudi Arabia.
-        </p>
+        <p class="statement-text statement-base" v-reveal="150" v-html="CONTENT.about.baseStatement"></p>
 
         <!-- Overlay Lens Layer (Opaque --page-bg background with circular clip) -->
         <div class="statement-lens" aria-hidden="true">
-          <p class="statement-text statement-alternate">
-            Behind every engagement is a clear principle: <strong>align technology with real business goals, guide non-tech founders clearly, and ship reliable web, mobile, and SaaS platforms.</strong> Focused on measurable impact, not just reports.
-          </p>
+          <p class="statement-text statement-alternate" v-html="CONTENT.about.lensStatement"></p>
         </div>
       </div>
 

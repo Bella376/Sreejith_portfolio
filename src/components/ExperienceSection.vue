@@ -20,8 +20,8 @@ const currentHistory = computed(() => {
 })
 
 const yearDigits = computed(() => {
-  const yr = String(currentHistory.value?.year || '2012').padStart(4, '0')
-  return yr.split('')
+  const val = String(currentHistory.value?.year || '01').padStart(2, '0')
+  return val.split('')
 })
 
 function setNodeRef(el, idx) {
@@ -72,6 +72,16 @@ function scrollToNode(idx) {
     window.__lenis.scrollTo(targetY, { duration: 0.9 })
   } else {
     window.scrollTo({ top: targetY, behavior: 'smooth' })
+  }
+}
+
+function scrollToContact() {
+  const target = document.querySelector('#contact')
+  if (!target) return
+  if (typeof window !== 'undefined' && window.__lenis) {
+    window.__lenis.scrollTo(target, { duration: 1.1 })
+  } else {
+    target.scrollIntoView({ behavior: 'smooth' })
   }
 }
 
@@ -196,7 +206,7 @@ onUnmounted(() => {
         <!-- Right Column: Vertical Timeline Track & Nodes -->
         <div class="history-timeline-col">
           <div class="timeline-header">
-            <span class="timeline-eyebrow">HISTORY</span>
+            <span class="timeline-eyebrow">{{ CONTENT.experience.timelineLabel || 'CORE PRACTICE' }}</span>
           </div>
 
           <div class="timeline-track-wrap">
@@ -221,6 +231,13 @@ onUnmounted(() => {
                 </div>
               </article>
             </div>
+          </div>
+
+          <div class="practice-cta-wrap">
+            <a href="#contact" class="practice-contact-btn" @click.prevent="scrollToContact">
+              <span>Contact me</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </div>
@@ -548,6 +565,40 @@ onUnmounted(() => {
   position: relative;
   border-left: 1px solid rgba(242, 239, 232, 0.16);
   padding-left: clamp(24px, 3vw, 36px);
+  padding-bottom: 48px;
+}
+
+.practice-cta-wrap {
+  margin-top: clamp(40px, 6vh, 64px);
+  padding-left: clamp(24px, 3vw, 36px);
+}
+
+.practice-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border-radius: 999px;
+  background: #d4a373;
+  color: #0a0a0a;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.practice-contact-btn:hover {
+  background: #f2efe8;
+  transform: translateY(-2px);
+}
+
+.practice-contact-btn .btn-arrow {
+  transition: transform 0.25s ease;
+}
+
+.practice-contact-btn:hover .btn-arrow {
+  transform: translateX(4px);
 }
 
 .timeline-nodes {

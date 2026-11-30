@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { scrollState } from '../composables/useLenis'
+import { preloaderState } from '../composables/usePreloader'
 
 const props = defineProps({
   currentMode: {
@@ -31,7 +32,10 @@ function selectMode(mode) {
 
 <template>
   <div class="floating-dock-container floating-dock-fixed-layer" role="region" aria-label="Experience switcher">
-    <div class="floating-dock-pill" :class="{ 'is-cream-surface': isOverCream }">
+    <div
+      class="floating-dock-pill"
+      :class="{ 'is-cream-surface': isOverCream, 'is-entered': preloaderState.isEntered }"
+    >
       <!-- 1. Code / Diagnostics Toggle Button -->
       <button
         class="dock-btn icon-btn"
@@ -79,7 +83,20 @@ function selectMode(mode) {
   gap: 4px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
   user-select: none;
-  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.floating-dock-pill.is-entered {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .floating-dock-pill.is-cream-surface {

@@ -21,7 +21,7 @@ function scrollToBottom() {
 const FIRST_PERSON_SYSTEM_PROMPT = [
   "You are Sreejith V.S's briefed AI counterpart on his personal portfolio. ALWAYS speak in the first person ('I', 'my', 'we', 'our'). NEVER refer to Sreejith in the third person.",
   "Keep responses concise (2-3 sentences), warm, direct, and conversational. Match the user's tone—if they say 'hi', 'nothing just hi', or 'nice site', respond naturally without forcing a sales pitch.",
-  'Verified facts: I am Sreejith V.S—Co-founder, Project Manager & Scrum Master at Gravity Innovative Solutions (since June 2013), and a Digital Transformation Strategist & IT Business Consultant helping non-tech founders and companies across India, UAE, Saudi Arabia, and the GCC build scalable web, mobile, and SaaS solutions. Direct email: inbox2sreejith@gmail.com (or sree@teamgravity.in) | Phone/WhatsApp: +91 9746440467 | LinkedIn: https://www.linkedin.com/in/vssreejith/.'
+  'Verified facts: I am Sreejith V.S, Business IT Consultant, Digital Transformation Strategist, and Co-founder & CEO of Gravity Innovative Solutions, advising MSMEs, manufacturing companies, and enterprises across Thrissur, Kerala, India, and the UK (Newcastle) on IT strategy, ERP & CRM implementation, business process automation, cloud & server infrastructure management, cyber security & antivirus upgradation, GRC consulting (ISO 27001, SOC 2), and DPDPA (DPDP Act) readiness & data protection compliance. Direct email: inbox2sreejith@gmail.com | Phone/WhatsApp: +91 9746440467 | LinkedIn: https://www.linkedin.com/in/vssreejith/.'
 ].join('\n')
 
 function generateSmartReply(messageList) {
@@ -76,7 +76,7 @@ function generateSmartReply(messageList) {
     /\b(hi|hello|hey|yo|hola)\b/.test(cleaned)
   ) {
     return pickUnique(
-      'Hey! Good to connect. Feel free to ask about my work at Gravity, Agile advisory, or building scalable web & mobile apps.',
+      'Hey! Good to connect. Feel free to ask about choosing the right ERP or e-commerce platform, MSME digital advisory, cyber security, or how we work.',
       ['Hey there! Feel free to look around or ask anything about my work.']
     )
   }
@@ -113,33 +113,57 @@ function generateSmartReply(messageList) {
   }
 
   // 6. Topic-Specific First-Person Answers
+  if (/\b(grc|dpdpa|dpdp|compliance|privacy|data protection|iso|audit|governance|risk|soc|readiness)\b/.test(cleaned)) {
+    return pickUnique(
+      'I help MSMEs and enterprises with DPDPA readiness assessments, DPDP Act implementation, consent lifecycle workflows, and data protection compliance—alongside practical GRC frameworks like ISO 27001 and SOC 2.'
+    )
+  }
+
+  if (/\b(erp|crm|ecommerce|e commerce|platform|store|choose|right|automation|workflow)\b/.test(cleaned)) {
+    return pickUnique(
+      'Choosing the wrong ERP, CRM, or e-commerce platform is expensive to undo. I map your actual operations, inventory, sales pipelines, and budget first—then recommend and implement the right platform and process automation for your MSME and manufacturing workflows.'
+    )
+  }
+
+  if (/\b(cloud|server|infrastructure|infra|manufacturing|factory|plant|backup|uptime|hosting)\b/.test(cleaned)) {
+    return pickUnique(
+      'I handle end-to-end IT infrastructure and server management—covering cloud migration, on-premise and hybrid servers, automated backups, and manufacturing IT systems built for high-availability daily operations.'
+    )
+  }
+
+  if (/\b(antivirus|av|virus|endpoint|cyber|security|ransomware|protection|upgradation)\b/.test(cleaned)) {
+    return pickUnique(
+      'We handle end-to-end cyber security—from enterprise antivirus upgradation and endpoint hardening across office machines to network audits and zero-trust access controls.'
+    )
+  }
+
+  if (/\b(msme|small business|strategy|roadmap|digital transformation|modernize)\b/.test(cleaned)) {
+    return pickUnique(
+      'As an IT consultant for MSMEs and manufacturing companies in Thrissur, Kerala, and across India, I replace fragmented manual processes with practical digital transformation—giving you clear technical leadership without enterprise bloat.'
+    )
+  }
+
   if (/\b(email|call|phone|contact|talk|meet|hire|reach|whatsapp)\b/.test(cleaned)) {
     return pickUnique(
       'You can email me directly at inbox2sreejith@gmail.com or call/WhatsApp me at +91 9746440467—I read every message personally and reply within 24 hours.'
     )
   }
 
-  if (/\b(india|gcc|uae|saudi|dubai|kerala|thrissur|where|location|team|timezone)\b/.test(cleaned)) {
+  if (/\b(india|uk|thrissur|kerala|newcastle|where|location|team|timezone)\b/.test(cleaned)) {
     return pickUnique(
-      'I am based in Kerala, India and partner closely with companies across India, UAE, Saudi Arabia, and the wider GCC—helping teams digitize smarter and scale faster.'
+      'I am based in Thrissur, Kerala and operate across India and Newcastle, UK—leading engineering and advisory teams so MSMEs and enterprises get clear strategic alignment alongside reliable execution.'
     )
   }
 
-  if (/\b(project|run|process|start|timeline|agile|scrum|estimate|cost|budget)\b/.test(cleaned)) {
+  if (/\b(project|run|process|start|timeline|estimate|cost|budget)\b/.test(cleaned)) {
     return pickUnique(
-      'We start with a short discovery call to align on your business goals and requirements. From there, I map out an IT & product roadmap, timeline, and estimate, and our team executes in transparent Agile sprints.'
+      'We kick off with a short discovery call to align on your operations, workflows, and budget—then I put together a clear roadmap, platform recommendation, timeline, and estimate.'
     )
   }
 
-  if (/\b(build|platform|software|app|mobile|web|saas|non tech|founder|cloud|service|work)\b/.test(cleaned)) {
+  if (/\b(who|about|experience|ceo|founder|gravity|background)\b/.test(cleaned)) {
     return pickUnique(
-      'At Gravity Innovative Solutions, I help non-tech founders and businesses turn ideas into scalable web, mobile, and SaaS applications—covering IT strategy, UX design, cloud guidance, and process automation.'
-    )
-  }
-
-  if (/\b(who|about|experience|ceo|founder|gravity|background|education|kcss)\b/.test(cleaned)) {
-    return pickUnique(
-      "I'm Sreejith V.S—Co-founder, Project Manager & Scrum Master at Gravity Innovative Solutions since June 2013. With an M.Tech in Computer Science and 13+ years in IT consulting, I help companies across India and the GCC scale reliably."
+      "I'm Sreejith V.S, Business IT Consultant and Co-founder & CEO of Gravity Innovative Solutions. Since 2012, I've partnered with MSME founders and manufacturing & enterprise leaders across Thrissur, Kerala, India, and the UK on ERP & CRM implementation, cloud & server management, cyber security, GRC, and DPDPA compliance."
     )
   }
 

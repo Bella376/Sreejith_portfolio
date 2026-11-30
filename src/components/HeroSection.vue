@@ -1,14 +1,16 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import LocationGlobe from './LocationGlobe.vue'
+import { CONTENT } from '../data/content'
 import { scrollState } from '../composables/useLenis'
 import { setHeroRevealWorld } from '../composables/useLens'
+import { preloaderState } from '../composables/usePreloader'
 import portraitUrl from '../assets/portrait.webp'
 
 defineEmits(['open:contact'])
 
 const istTime = ref('')
-const timeDiffText = ref('1h 30m ahead of Dubai (GCC)')
+const timeDiffText = ref('5h 30m ahead of Newcastle')
 
 const heroOpacity = computed(() => {
   if (typeof window === 'undefined') return 1
@@ -204,16 +206,16 @@ function updateTime() {
     hour12: false
   })
 
-  // Dynamic timezone offset calculation vs GCC (Dubai GST)
+  // Dynamic timezone offset calculation vs Newcastle (UK)
   const kolkataDate = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }))
-  const dubaiDate = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Dubai' }))
-  const diffMinutes = Math.round((kolkataDate - dubaiDate) / 60000)
+  const londonDate = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/London' }))
+  const diffMinutes = Math.round((kolkataDate - londonDate) / 60000)
   const diffHours = Math.floor(diffMinutes / 60)
   const remMinutes = diffMinutes % 60
 
   timeDiffText.value = remMinutes > 0
-    ? `${diffHours}h ${remMinutes}m ahead of Dubai (GCC)`
-    : `${diffHours}h ahead of Dubai (GCC)`
+    ? `${diffHours}h ${remMinutes}m ahead of Newcastle`
+    : `${diffHours}h ahead of Newcastle`
 }
 
 onMounted(() => {
@@ -255,7 +257,12 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="hero-screen hero-foreground-layer" id="hero" aria-label="Hero">
+  <section
+    class="hero-screen hero-foreground-layer"
+    :class="{ 'is-entered': preloaderState.isEntered }"
+    id="hero"
+    aria-label="Hero"
+  >
     <!-- Soft Feathered Cursor Photo Reveal Layer (1:1 aligned with 3D particle portrait) -->
     <div
       class="hero-photo-reveal"
@@ -301,12 +308,12 @@ onUnmounted(() => {
 
       <!-- Headline: strictly 2 lines on desktop, weight 300 -->
       <h1 class="hero-title" v-split.load v-proximity>
-        Turning business vision<br />into scalable tech.
+        {{ CONTENT.hero.headlineLine1 }}<br />{{ CONTENT.hero.headlineLine2 }}
       </h1>
 
       <!-- Subtext -->
       <p class="hero-subtext" v-reveal="250">
-        Helping non-tech founders and companies across India &amp; the GCC build scalable web, mobile, and cloud solutions.
+        {{ CONTENT.hero.subtext }}
       </p>
 
       <!-- Action Row -->
@@ -387,6 +394,34 @@ onUnmounted(() => {
   gap: 14px;
   pointer-events: auto;
   user-select: none;
+}
+
+.hero-screen .bottom-left-block,
+.hero-screen .bottom-right-copy,
+.hero-screen .right-scroll-ruler {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-screen.is-entered .bottom-left-block,
+.hero-screen.is-entered .bottom-right-copy,
+.hero-screen.is-entered .right-scroll-ruler {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-screen .hero-actions-row {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 100ms,
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 100ms;
+}
+
+.hero-screen.is-entered .hero-actions-row {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .location-time-info {

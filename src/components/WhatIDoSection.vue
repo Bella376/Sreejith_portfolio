@@ -1,60 +1,19 @@
 <script setup>
 import { ref, watch, onMounted, onUnmounted } from 'vue'
+import { CONTENT } from '../data/content'
 import { setWhatIDoPosition, setWhatIDoLens, deactivateWhatIDoLens, setWhatIDoIndex } from '../composables/useLens'
 import { useLenis } from '../composables/useLenis'
 
 const trackRef = ref(null)
 const visualWrapRef = ref(null)
+const tabsGridRef = ref(null)
+const tabRefs = ref([])
 const activeIndex = ref(0)
 const stepProgress = ref(0)
 let animFrameId = null
 
 const { getLenis } = useLenis()
-
-const items = [
-  {
-    num: '01',
-    name: 'IT Strategy',
-    eyebrow: 'Aligning technology investments with business goals.',
-    title: 'IT Strategy',
-    desc: 'Digital transformation roadmaps, vendor and tech partner selection, and business-IT gap consulting for growing companies and non-tech founders.'
-  },
-  {
-    num: '02',
-    name: 'Agile & Scrum',
-    eyebrow: 'Making teams faster, smarter, and more collaborative.',
-    title: 'Agile & Scrum',
-    desc: 'Real-world Agile advisory, Scrum leadership, and project optimization that shorten delivery timelines and boost team productivity.'
-  },
-  {
-    num: '03',
-    name: 'Web & Mobile',
-    eyebrow: 'Scalable apps built from concept to launch.',
-    title: 'Web & Mobile',
-    desc: 'Custom software, web applications, mobile apps, and SaaS platforms engineered with clear product requirements and reliable execution.'
-  },
-  {
-    num: '04',
-    name: 'Automation',
-    eyebrow: 'Cutting waste and improving operational efficiency.',
-    title: 'Automation',
-    desc: 'Process optimization, information management, and business workflow automation designed to reduce costs and accelerate growth.'
-  },
-  {
-    num: '05',
-    name: 'Cloud & SaaS',
-    eyebrow: 'Future-proofing your infrastructure and continuity.',
-    title: 'Cloud & SaaS',
-    desc: 'Cloud & SaaS implementation guidance, cybersecurity resilience, and disaster recovery planning across India and the GCC.'
-  },
-  {
-    num: '06',
-    name: 'UX & Product',
-    eyebrow: 'User-centered design backed by analytics.',
-    title: 'UX & Product',
-    desc: 'User Experience Design (UED), product analytics, and high-availability digital ecosystems—proven at scale for events like KCSS 2026.'
-  }
-]
+const items = CONTENT.whatIDo.items
 
 function updateVisualPosition() {
   if (visualWrapRef.value) {
@@ -90,6 +49,12 @@ function handleScroll() {
 
 watch(activeIndex, (idx) => {
   setWhatIDoIndex(idx)
+  if (typeof window !== 'undefined' && window.innerWidth < 768) {
+    const activeEl = tabRefs.value[idx]
+    if (activeEl && typeof activeEl.scrollIntoView === 'function') {
+      activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+    }
+  }
 })
 
 function goToStep(idx) {
@@ -145,11 +110,11 @@ onUnmounted(() => {
       <!-- Top Metadata Row -->
       <div class="what-top-row">
         <div class="meta-left-group">
-          <span class="meta-index">(02)</span>
-          <h2 class="meta-title">WHAT I DO</h2>
+          <span class="meta-index">{{ CONTENT.whatIDo.index }}</span>
+          <h2 class="meta-title">{{ CONTENT.whatIDo.label }}</h2>
         </div>
         <div class="meta-right-group">
-          <span>From roadmap to production</span>
+          <span>{{ CONTENT.whatIDo.rightNote }}</span>
         </div>
       </div>
 
@@ -167,9 +132,16 @@ onUnmounted(() => {
                 <h3 class="service-title">
                   {{ items[activeIndex].title }}
                 </h3>
-                <p class="service-description">
-                  {{ items[activeIndex].desc }}
-                </p>
+                <ul class="service-bullets">
+                  <li
+                    v-for="(bullet, bIdx) in items[activeIndex].bullets"
+                    :key="bIdx"
+                    class="service-bullet-item"
+                  >
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>{{ bullet }}</span>
+                  </li>
+                </ul>
               </div>
             </Transition>
           </div>
@@ -190,12 +162,13 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <!-- Full-Width Bottom Tabs Navigation (Cleanly above floating dock) -->
+      <!-- Full-Width 2x5 Bottom Tabs Navigation (Cleanly above floating dock) -->
       <div class="services-tabs-wrap">
-        <div class="tabs-grid">
+        <div ref="tabsGridRef" class="what-tabs-grid">
           <button
             v-for="(item, idx) in items"
             :key="item.num"
+            :ref="(el) => { if (el) tabRefs[idx] = el }"
             class="tab-btn"
             :class="{ 'is-active': activeIndex === idx }"
             @click="goToStep(idx)"
@@ -209,8 +182,10 @@ onUnmounted(() => {
                 }"
               ></div>
             </div>
-            <span class="tab-num">{{ item.num }}</span>
-            <span class="tab-name">{{ item.name }}</span>
+            <div class="tab-label-row">
+              <span class="tab-num">{{ item.num }}</span>
+              <span class="tab-name">{{ item.tabTitle }}</span>
+            </div>
           </button>
         </div>
 
@@ -230,7 +205,7 @@ onUnmounted(() => {
 /* 1. TALL OUTER SCROLL TRACK */
 .what-track {
   position: relative;
-  height: calc(100vh * 6);
+  height: calc(78vh * 10);
   background: #f2efe8;
   color: #0a0a0a;
 }
@@ -245,7 +220,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(32px, 4.5vh, 48px) clamp(24px, 4.5vw, 64px) 96px; /* 96px bottom padding lifts tabs above floating dock */
+  padding: clamp(28px, 4vh, 44px) clamp(24px, 4.5vw, 64px) 96px; /* 96px bottom padding lifts 2x5 tabs above floating dock */
   box-sizing: border-box;
   overflow: hidden;
   z-index: 10;
@@ -318,30 +293,48 @@ onUnmounted(() => {
 
 .lead-in-text {
   font-family: var(--font-sans);
-  font-size: 13.5px;
-  color: rgba(10, 10, 10, 0.45);
-  margin-bottom: clamp(14px, 2vh, 20px);
+  font-size: 13px;
+  color: rgba(10, 10, 10, 0.58);
+  margin: 0;
   letter-spacing: -0.01em;
 }
 
 .service-title {
   font-family: var(--font-sans);
-  font-size: clamp(2.6rem, 4.6vw, 4.4rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.85rem, 3.1vw, 2.95rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   color: #0a0a0a;
-  margin-bottom: clamp(16px, 2.2vh, 24px);
+  margin: 10px 0 18px;
 }
 
-.service-description {
-  font-family: var(--font-sans);
-  font-size: clamp(15px, 1.2vw, 17px);
-  line-height: 1.5;
-  color: #0a0a0a;
-  opacity: 0.82;
-  max-width: 500px;
+.service-bullets {
+  list-style: none;
+  padding: 0;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.service-bullet-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.4;
+  color: rgba(10, 10, 10, 0.78);
+}
+
+.bullet-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #d4a373;
+  flex-shrink: 0;
 }
 
 /* 3. STEP CONTENT TRANSITION */
@@ -366,12 +359,13 @@ onUnmounted(() => {
   margin-top: auto;
 }
 
-.tabs-grid {
+.what-tabs-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(12px, 2vw, 28px);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: clamp(14px, 2vw, 28px);
+  row-gap: 14px;
   width: 100%;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .tab-btn {
@@ -381,6 +375,7 @@ onUnmounted(() => {
   text-align: left;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   cursor: pointer;
   position: relative;
 }
@@ -390,7 +385,7 @@ onUnmounted(() => {
   width: 100%;
   height: 2px;
   background-color: rgba(10, 10, 10, 0.14);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   position: relative;
   overflow: hidden;
   border-radius: 1px;
@@ -403,12 +398,20 @@ onUnmounted(() => {
   transition: width 80ms linear;
 }
 
+.tab-label-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+}
+
 .tab-num {
   font-family: var(--font-mono);
   font-size: 11px;
   color: rgba(10, 10, 10, 0.42);
-  margin-bottom: 6px;
   line-height: 1;
+  flex-shrink: 0;
   transition: color 0.2s ease;
 }
 
@@ -418,14 +421,14 @@ onUnmounted(() => {
 
 .tab-name {
   font-family: var(--font-sans);
-  font-size: clamp(12px, 0.95vw, 13.5px);
+  font-size: clamp(11.5px, 0.92vw, 13px);
   font-weight: 500;
   color: #0a0a0a;
-  opacity: 0.42;
+  opacity: 0.45;
+  line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  line-height: 1.2;
   transition: opacity 0.2s ease, font-weight 0.2s ease;
 }
 
@@ -497,9 +500,9 @@ onUnmounted(() => {
     margin-bottom: 24px;
   }
 
-  .tabs-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px 14px;
+  .what-tabs-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px 12px;
   }
 
   .content-column {
@@ -516,19 +519,19 @@ onUnmounted(() => {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .what-stage {
     padding: 24px 20px 88px;
     height: 100svh;
   }
 
   .what-top-row {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .what-editorial-row {
-    gap: 16px;
-    margin-bottom: 12px;
+    gap: 14px;
+    margin-bottom: 10px;
   }
 
   .service-content-wrapper {
@@ -536,31 +539,46 @@ onUnmounted(() => {
   }
 
   .lead-in-text {
-    font-size: 12.5px;
-    margin-bottom: 8px;
+    font-size: 12px;
   }
 
   .service-title {
-    font-size: clamp(1.85rem, 7.2vw, 2.5rem);
-    margin-bottom: 10px;
+    font-size: clamp(1.5rem, 6.2vw, 2.1rem);
+    margin: 6px 0 12px;
   }
 
-  .service-description {
-    font-size: 13.5px;
-    line-height: 1.45;
+  .service-bullets {
+    gap: 5px;
+  }
+
+  .service-bullet-item {
+    font-size: 12.5px;
+    line-height: 1.35;
   }
 
   .what-visual-wrap {
     width: 100%;
-    max-width: 270px;
+    max-width: 240px;
     aspect-ratio: 730 / 510;
     margin: 0 auto;
   }
 
-  .tabs-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px 10px;
+  .what-tabs-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 16px;
     margin-bottom: 10px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .what-tabs-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .what-tabs-grid .tab-btn {
+    flex: 0 0 auto;
+    min-width: 112px;
   }
 }
 

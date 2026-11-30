@@ -1,11 +1,16 @@
 <script setup>
 import { CONTENT } from '../data/content'
+import { preloaderState } from '../composables/usePreloader'
 
 defineEmits(['open:contact'])
 </script>
 
 <template>
-  <header class="top-nav-bar top-nav-fixed-layer" role="banner">
+  <header
+    class="top-nav-bar top-nav-fixed-layer"
+    :class="{ 'is-entered': preloaderState.isEntered }"
+    role="banner"
+  >
     <!-- Col 1: Left Brand Name + subtle double dots -->
     <div class="col-brand">
       <a href="#hero" class="brand-link">
@@ -31,7 +36,8 @@ defineEmits(['open:contact'])
     <!-- Col 4: Right Nav Links + Menu Pill -->
     <nav class="col-nav" aria-label="Main Navigation">
       <a href="#about" class="nav-link">About</a>
-      <a href="#ventures" class="nav-link">Ventures</a>
+      <a href="#what-i-do" class="nav-link">Practice</a>
+      <a href="#digest" class="nav-link">Digest</a>
       <a href="#contact" class="nav-link" @click.prevent="$emit('open:contact')">Contact</a>
       <button class="menu-pill-btn" aria-label="Open Navigation Menu">
         <span>Menu</span>
@@ -59,6 +65,16 @@ defineEmits(['open:contact'])
   font-size: 13px;
   letter-spacing: 0.01em;
   background: transparent;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.top-nav-bar.is-entered {
+  opacity: 1;
+  transform: translateY(0);
   pointer-events: auto;
 }
 

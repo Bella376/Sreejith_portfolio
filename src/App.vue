@@ -1,11 +1,14 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { useLenis } from './composables/useLenis'
+import { preloaderState, startPreloader, cleanupPreloader } from './composables/usePreloader'
+import Preloader from './components/Preloader.vue'
 import TopNav from './components/TopNav.vue'
 import HeroSection from './components/HeroSection.vue'
 import AboutSection from './components/AboutSection.vue'
 import WhatIDoSection from './components/WhatIDoSection.vue'
 import ExperienceSection from './components/ExperienceSection.vue'
+import DigestSection from './components/DigestSection.vue'
 import ContactSection from './components/ContactSection.vue'
 import FooterSection from './components/FooterSection.vue'
 import ParticleMorph from './components/ParticleMorph.vue'
@@ -29,6 +32,7 @@ function setMode(mode) {
 
 onMounted(() => {
   initLenis()
+  startPreloader()
 
   const params = new URLSearchParams(window.location.search)
   const v = params.get('v')
@@ -38,10 +42,17 @@ onMounted(() => {
     currentMode.value = 'site'
   }
 })
+
+onUnmounted(() => {
+  cleanupPreloader()
+})
 </script>
 
 <template>
   <div class="app-root" :class="{ 'mode-story': currentMode === 'story' }">
+    <!-- Native Particle Coalescence + Amber Hairline Preloader -->
+    <Preloader v-if="!preloaderState.isUnmounted" />
+
     <!-- Accessibility Skip Link -->
     <a href="#hero" class="skip-link">Skip to main content</a>
 
@@ -67,6 +78,9 @@ onMounted(() => {
 
       <!-- Section 04: Experience & History (Dark #0a0a0a Surface) -->
       <ExperienceSection />
+
+      <!-- Section 04 / Editorial Briefings: Digest (Warm Cream #f2efe8 Surface) -->
+      <DigestSection />
 
       <!-- Section 05: Contact (Warm Cream #f2efe8 Surface) -->
       <ContactSection />

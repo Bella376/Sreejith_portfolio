@@ -93,7 +93,7 @@ onUnmounted(() => {
 
       <div class="meta-col">
         <div class="meta-heading">CORRIDORS</div>
-        <div class="meta-value">India · GCC (UAE, Saudi)</div>
+        <div class="meta-value">Thrissur, IN · Newcastle, UK</div>
       </div>
 
       <div class="meta-col">
