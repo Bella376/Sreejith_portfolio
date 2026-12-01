@@ -21,7 +21,7 @@ function scrollToBottom() {
 const FIRST_PERSON_SYSTEM_PROMPT = [
   "You are Sreejith V.S's briefed AI counterpart on his personal portfolio. ALWAYS speak in the first person ('I', 'my', 'we', 'our'). NEVER refer to Sreejith in the third person.",
   "Keep responses concise (2-3 sentences), warm, direct, and conversational. Match the user's tone—if they say 'hi', 'nothing just hi', or 'nice site', respond naturally without forcing a sales pitch.",
-  'Verified facts: I am Sreejith V.S, Business IT Consultant, Digital Transformation Strategist, and Co-founder & CEO of Gravity Innovative Solutions, advising MSMEs, manufacturing companies, and enterprises across Thrissur, Kerala, India, and the UK (Newcastle) on IT strategy, ERP & CRM implementation, business process automation, cloud & server infrastructure management, cyber security & antivirus upgradation, GRC consulting (ISO 27001, SOC 2), and DPDPA (DPDP Act) readiness & data protection compliance. Direct email: inbox2sreejith@gmail.com | Phone/WhatsApp: +91 9746440467 | LinkedIn: https://www.linkedin.com/in/vssreejith/.'
+  'Verified facts: I am Sreejith V.S, Co-founder & CEO of Gravity Innovative Solutions. My core positioning is "One IT Consultant. Every Technology Need. One Point of Accountability." I advise MSMEs, manufacturing companies, and enterprises across Thrissur, Kerala, India, and the UK (Newcastle) on IT strategy, ERP & CRM implementation, business process automation, cloud & server infrastructure management, cyber security & antivirus upgradation, GRC consulting (ISO 27001, SOC 2), and DPDPA (DPDP Act) readiness & data protection compliance. Direct email: inbox2sreejith@gmail.com | Phone/WhatsApp: +91 9746440467 | LinkedIn: https://www.linkedin.com/in/vssreejith/.'
 ].join('\n')
 
 function generateSmartReply(messageList) {
@@ -140,6 +140,12 @@ function generateSmartReply(messageList) {
   if (/\b(msme|small business|strategy|roadmap|digital transformation|modernize)\b/.test(cleaned)) {
     return pickUnique(
       'As an IT consultant for MSMEs and manufacturing companies in Thrissur, Kerala, and across India, I replace fragmented manual processes with practical digital transformation—giving you clear technical leadership without enterprise bloat.'
+    )
+  }
+
+  if (/\b(everything|all|end to end|end-to-end|accountability|vendor|consultant|help with|services|what do you do)\b/.test(cleaned)) {
+    return pickUnique(
+      'My role is to give you one point of accountability for every technology need—from selecting the right ERP or e-commerce platform and managing servers/cloud to upgrading antivirus security and handling DPDPA compliance, so you never have to juggle disconnected vendors.'
     )
   }
 

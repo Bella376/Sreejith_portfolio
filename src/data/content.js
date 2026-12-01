@@ -12,16 +12,16 @@ export const CONTENT = {
     portraitMobile: '/src/assets/portrait.webp'
   },
   hero: {
-    headlineLine1: 'IT strategy & systems',
-    headlineLine2: 'built to scale MSMEs.',
-    subtext: 'IT Consultant for MSMEs, manufacturing, and enterprises across Thrissur, Kerala, India & the UK — advising on Digital Transformation, ERP & CRM implementation, cloud & server infrastructure, and DPDPA compliance.'
+    headlineLine1: 'One IT Consultant.',
+    headlineLine2: 'Every Technology Need.',
+    subtext: 'One point of accountability — advising MSMEs and enterprises across India and the UK from IT strategy, ERP, and cloud infrastructure to cybersecurity and DPDPA compliance.'
   },
   about: {
     index: '(01)',
     label: 'ABOUT',
-    locationNote: 'Thrissur, Kerala & Newcastle — serving India & UK',
-    baseStatement: 'Most technology mistakes happen before a single line of code is written: <strong>choosing the wrong ERP or CRM, mismanaging cloud &amp; server infrastructure, or overlooking data privacy.</strong> As a Business IT Consultant in Thrissur, Kerala, I help MSMEs and manufacturing companies make the right architectural decisions—and execute them cleanly.',
-    lensStatement: 'From practical MSME IT consulting to cross-border delivery: <strong>aligning Digital Transformation, server management, cyber security, GRC, and DPDP Act compliance</strong> with engineering teams across India and the UK.'
+    locationNote: 'Thrissur & Newcastle · One Point of Accountability',
+    baseStatement: 'Growing businesses shouldn’t have to manage five disconnected vendors pointing fingers when systems don’t connect. <strong>One IT Consultant. Every Technology Need. One Point of Accountability.</strong> I take end-to-end ownership of your technology—from decision to execution.',
+    lensStatement: 'Whether you are choosing the right ERP or e-commerce platform, hardening servers and antivirus, or preparing for DPDPA compliance, <strong>you work directly with one senior advisor</strong> backed by engineering teams across India and the UK.'
   },
   offices: [
     {
@@ -92,145 +92,145 @@ export const CONTENT = {
   whatIDo: {
     index: '(02)',
     label: 'WHAT I DO',
-    rightNote: 'Boardroom strategy to production',
+    rightNote: '10 Capabilities · One Point of Accountability',
     items: [
       {
         num: '01',
         tabTitle: 'Web & Digital',
-        eyebrow: 'High-performing web platforms built for brand authority and search visibility.',
+        eyebrow: 'I design, build, and optimize high-performing web platforms that strengthen your brand authority.',
         title: 'Website & Digital Presence',
         bullets: [
-          'Corporate websites and portals',
-          'E-commerce platforms',
-          'WordPress and custom web applications',
-          'Website maintenance and performance',
-          'SEO and digital presence strategy'
+          'Building fast, credible corporate websites and client portals',
+          'Helping you choose, launch, and scale the right e-commerce platform',
+          'Developing tailored WordPress sites and custom web applications',
+          'Handling ongoing website maintenance, speed tuning, and uptime',
+          'Executing practical SEO and digital presence strategies that drive inbound leads'
         ],
         visualKey: 'web'
       },
       {
         num: '02',
         tabTitle: 'Server & Infra',
-        eyebrow: 'Resilient server environments engineered for speed, uptime, and continuity.',
+        eyebrow: 'I set up, migrate, and manage resilient server environments so your business stays fast and online.',
         title: 'Server & IT Infrastructure',
         bullets: [
-          'Linux and Windows servers',
-          'VPS, dedicated and cloud servers',
-          'cPanel, Plesk and hosting management',
-          'Server migration and optimization',
-          'Backup, disaster recovery and monitoring'
+          'Configuring and hardening Linux and Windows server environments',
+          'Deploying and right-sizing VPS, dedicated, and cloud servers',
+          'Managing cPanel, Plesk, and day-to-day hosting operations',
+          'Executing zero-downtime server migrations and performance optimization',
+          'Implementing automated backups, disaster recovery, and continuous monitoring'
         ],
         visualKey: 'server'
       },
       {
         num: '03',
         tabTitle: 'ERP Systems',
-        eyebrow: 'Choosing and deploying the right ERP backbone for growing operations.',
+        eyebrow: 'I help you select and implement the right ERP backbone before costly rollout mistakes happen.',
         title: 'ERP & Business Management',
         bullets: [
-          'ERP selection and implementation',
-          'Inventory and warehouse management',
-          'Accounting and finance integrations',
-          'Manufacturing and operations systems',
-          'Business process automation'
+          'Guiding unbiased ERP selection and end-to-end implementation for MSMEs',
+          'Streamlining real-time inventory, multi-warehouse, and stock management',
+          'Integrating accounting, billing, and finance workflows into one source of truth',
+          'Deploying tailored ERP systems for manufacturing and shop-floor operations',
+          'Automating repetitive cross-departmental business processes'
         ],
         visualKey: 'erp'
       },
       {
         num: '04',
         tabTitle: 'CRM & Automation',
-        eyebrow: 'Connected sales pipelines and automated customer engagement workflows.',
+        eyebrow: 'I connect your sales pipeline and customer communication so no lead or follow-up slips through.',
         title: 'CRM & Business Automation',
         bullets: [
-          'CRM implementation',
-          'Sales and lead management',
-          'Workflow automation',
-          'Customer engagement systems',
-          'WhatsApp and communication integrations'
+          'Implementing CRM systems tailored to how your sales team actually closes deals',
+          'Structuring end-to-end sales tracking and lead pipeline management',
+          'Building automated follow-up and internal approval workflows',
+          'Setting up omnichannel customer engagement and retention systems',
+          'Integrating WhatsApp and direct communication channels with your CRM'
         ],
         visualKey: 'crm'
       },
       {
         num: '05',
         tabTitle: 'Cloud & Hosting',
-        eyebrow: 'Scalable, cost-optimized cloud architecture and enterprise productivity.',
+        eyebrow: 'I architect and optimize cloud environments that scale cleanly without runaway monthly bills.',
         title: 'Cloud & Hosting Solutions',
         bullets: [
-          'AWS, Azure and cloud architecture',
-          'Cloud migration',
-          'Hybrid infrastructure',
-          'Cloud cost optimization',
-          'Email and productivity infrastructure'
+          'Designing resilient AWS, Azure, and cloud infrastructure architectures',
+          'Planning and executing smooth cloud migrations from on-premise setups',
+          'Building hybrid infrastructure that bridges office servers and cloud workloads',
+          'Auditing and reducing recurring cloud hosting and storage costs',
+          'Setting up reliable business email and team productivity infrastructure'
         ],
         visualKey: 'cloud'
       },
       {
         num: '06',
         tabTitle: 'Cybersecurity',
-        eyebrow: 'Proactive defense, antivirus upgradation, and endpoint hardening.',
+        eyebrow: 'I protect your office endpoints, networks, and business data through proactive defense and upgrades.',
         title: 'Cybersecurity & Data Protection',
         bullets: [
-          'Security assessment',
-          'Firewall, antivirus upgradation and endpoint protection',
-          'Access management',
-          'Backup and recovery strategies',
-          'Security monitoring and risk reduction'
+          'Conducting thorough security assessments to uncover network and system gaps',
+          'Handling enterprise antivirus upgradation, firewall setup, and endpoint protection',
+          'Enforcing role-based access management and least-privilege user controls',
+          'Designing ransomware-resilient backup and rapid recovery strategies',
+          'Setting up continuous security monitoring to reduce operational risk'
         ],
         visualKey: 'security'
       },
       {
         num: '07',
         tabTitle: 'DPDPA Compliance',
-        eyebrow: 'Practical privacy engineering under India’s Digital Personal Data Protection Act.',
+        eyebrow: 'I guide MSMEs and startups step-by-step to become compliant with India’s DPDP Act.',
         title: 'DPDPA & Data Privacy Compliance',
         bullets: [
-          'DPDPA readiness assessment and gap analysis',
-          'Consent management and privacy policy implementation',
-          'Personal data mapping, retention and deletion workflows',
-          'Vendor risk and data processing audits',
-          'Data breach response planning and governance'
+          'Running practical DPDPA readiness assessments and compliance gap analyses',
+          'Implementing verifiable consent management and clear privacy policies',
+          'Mapping personal data flows and automating retention and deletion schedules',
+          'Auditing third-party vendors and data processors for privacy compliance',
+          'Establishing data breach response plans and ongoing privacy governance'
         ],
         visualKey: 'dpdpa'
       },
       {
         num: '08',
         tabTitle: 'AI & Assistants',
-        eyebrow: 'Applied AI assistants and intelligent automation integrated into daily operations.',
+        eyebrow: 'I help you deploy practical AI assistants and automation directly inside your daily operations.',
         title: 'AI & Intelligent Automation',
         bullets: [
-          'AI-powered business applications',
-          'LLM-based business assistants',
-          'CRM and ERP AI integration',
-          'Chatbots and voice assistants',
-          'Data analytics and decision support'
+          'Building custom AI-powered applications tailored to your business workflows',
+          'Deploying private, LLM-based internal assistants trained on your company data',
+          'Integrating AI capabilities directly into your existing CRM and ERP systems',
+          'Launching customer-facing AI chatbots and automated voice assistants',
+          'Turning raw operational data into actionable analytics and decision support'
         ],
         visualKey: 'ai'
       },
       {
         num: '09',
         tabTitle: 'Custom Software',
-        eyebrow: 'Tailored web platforms, SaaS products, and seamless API ecosystems.',
+        eyebrow: 'I architect and build custom web platforms, SaaS products, and API integrations when off-the-shelf tools fall short.',
         title: 'Custom Software & Application Development',
         bullets: [
-          'PHP, Laravel and MySQL applications',
-          'SaaS platforms',
-          'Enterprise web applications',
-          'API and third-party integrations',
-          'Legacy application modernization'
+          'Developing robust PHP, Laravel, and MySQL business applications',
+          'Architecting multi-tenant SaaS platforms from MVP to production scale',
+          'Building custom enterprise web applications around complex workflows',
+          'Connecting disparate tools through clean REST API and third-party integrations',
+          'Modernizing legacy business software without disrupting live operations'
         ],
         visualKey: 'software'
       },
       {
         num: '10',
         tabTitle: 'IT Strategy',
-        eyebrow: 'Boardroom-to-execution IT leadership for MSMEs and enterprises.',
+        eyebrow: 'I act as your hands-on technology advisor—helping you make the right IT decisions from boardroom to execution.',
         title: 'IT Strategy & Technology Consulting',
         bullets: [
-          'IT audits and technology assessments',
-          'IT budgeting and procurement advisory',
-          'Digital transformation roadmaps',
-          'Vendor and technology selection',
-          'IT project management and ongoing governance'
+          'Performing independent IT audits and infrastructure health assessments',
+          'Advising on IT budgeting and hardware/software procurement so you never overspend',
+          'Crafting practical, phased digital transformation roadmaps for MSMEs',
+          'Helping you evaluate and select the right software vendors and tech stacks',
+          'Leading IT project execution and providing ongoing technology governance'
         ],
         visualKey: 'strategy'
       }
@@ -240,8 +240,8 @@ export const CONTENT = {
     index: '(03)',
     label: 'EXPERIENCE',
     since: 'Since 2012',
-    baseStatement: "Since 2012 I've partnered with <strong>MSME founders</strong> and <strong>manufacturing &amp; enterprise leaders</strong> across Thrissur, Kerala, India, and the UK to select the right ERP &amp; CRM, harden servers, and lead digital transformation.",
-    lensStatement: 'Technology only creates value when it fits the business: <strong>right ERP &amp; CRM, managed cloud &amp; server infrastructure, cyber security, and DPDPA compliance</strong> delivered end-to-end.',
+    baseStatement: '<strong>One IT Consultant. Every Technology Need. One Point of Accountability.</strong> Since 2012, I’ve partnered with MSME founders and enterprise leaders across India and the UK to plan, secure, and scale their entire technology stack.',
+    lensStatement: 'No fragmented agencies or handoff gaps: <strong>infrastructure, ERP &amp; e-commerce selection, antivirus upgradation, and DPDP Act compliance</strong> unified under one accountable technology partner.',
     ctaLabel: 'Full profile on LinkedIn ↗',
     ctaUrl: 'https://www.linkedin.com/in/vssreejith/',
     timelineLabel: 'CORE PRACTICE',
@@ -252,15 +252,16 @@ export const CONTENT = {
       { year: '04', tenure: 'Compliance', role: 'Digital Transformation, GRC & DPDPA Readiness', org: 'Leading DPDP Act implementation, data protection & privacy compliance, and enterprise governance across India & the UK', current: true }
     ],
     marqueeItems: [
-      'MSME IT Consulting',
-      'Digital Transformation',
-      'ERP & CRM Implementation',
-      'Cloud & Server Management',
-      'Manufacturing IT',
-      'Antivirus & Cyber Security',
+      'One Point of Accountability',
+      'IT Consultant for MSME',
+      'Right ERP & E-Commerce Selection',
+      'Server & Cloud Infrastructure',
+      'Antivirus & Endpoint Security',
+      'DPDPA Compliance',
       'GRC Consulting',
-      'DPDPA Readiness & DPDP Act',
-      'Thrissur • Kerala • India • UK'
+      'AI & Business Automation',
+      'Custom Software Development',
+      'IT Strategy & Governance'
     ]
   },
   socials: [
@@ -429,11 +430,11 @@ export const CONTENT = {
     email: 'inbox2sreejith@gmail.com',
     phone: '+91 9746440467',
     phoneHref: '+919746440467',
-    description: 'An AI assistant briefed on how I work answers straight away, and every conversation reaches me directly. Prefer a person?',
+    description: 'One conversation covers your entire technology stack—and every message reaches me directly. Prefer a person?',
     emailLinkLabel: 'Email me',
-    descriptionEnd: "and I'll reply within 24 hours.",
+    descriptionEnd: 'or call +91 9746440467 and I’ll reply within 24 hours.',
     techBadge: 'Built with Vue, a Cloudflare function and AI',
-    greeting: 'Hi! Ask me about MSME IT consulting, ERP & CRM implementation, cloud & server management, cyber security, or DPDPA compliance.',
+    greeting: 'Hi! Whether you need help choosing an ERP, upgrading office security, planning cloud infrastructure, or getting DPDPA-ready—you have one point of accountability here. What are you working on?',
     suggestions: [
       'How do you help MSMEs and manufacturing firms with ERP, CRM, and digital transformation?',
       'What does your DPDPA readiness assessment and DPDP Act implementation cover?',

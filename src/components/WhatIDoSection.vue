@@ -293,20 +293,22 @@ onUnmounted(() => {
 
 .lead-in-text {
   font-family: var(--font-sans);
-  font-size: 13px;
-  color: rgba(10, 10, 10, 0.58);
+  font-size: clamp(12.5px, 1vw, 14.5px);
+  line-height: 1.45;
+  color: rgba(10, 10, 10, 0.62);
+  max-width: 52ch;
   margin: 0;
   letter-spacing: -0.01em;
 }
 
 .service-title {
   font-family: var(--font-sans);
-  font-size: clamp(1.85rem, 3.1vw, 2.95rem);
+  font-size: clamp(1.75rem, 2.9vw, 2.75rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.03em;
   color: #0a0a0a;
-  margin: 10px 0 18px;
+  margin: 10px 0 16px;
 }
 
 .service-bullets {
@@ -316,17 +318,17 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 520px;
+  max-width: 560px;
 }
 
 .service-bullet-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   font-family: var(--font-sans);
-  font-size: clamp(13px, 1.05vw, 15px);
-  line-height: 1.4;
-  color: rgba(10, 10, 10, 0.78);
+  font-size: clamp(13px, 1vw, 14.5px);
+  line-height: 1.42;
+  color: rgba(10, 10, 10, 0.80);
 }
 
 .bullet-dot {
@@ -335,6 +337,7 @@ onUnmounted(() => {
   border-radius: 50%;
   background: #d4a373;
   flex-shrink: 0;
+  margin-top: 0.52em;
 }
 
 /* 3. STEP CONTENT TRANSITION */
